@@ -1,0 +1,78 @@
+{%extends 'dashboard.html'%}
+{%block b1%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        th {
+            align-items: center;
+            text-align: center;
+            width: 200px;
+
+        }
+
+        tbody td {
+            text-align: center;
+            width: 30px;
+
+        }
+    </style>>
+</head>
+
+<body align="center">
+    <div class="m-5  border border-0 ">
+        <h1 class="mt-5 text-center">Student Details</h1>
+        <h1 class="text-danger ">{{msg}}</h1>
+        <table class="table table-striped table-hover table-primary rounded rounded-2 " style="font-size:15px;">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Student Age</th>
+                    <th>Student Gender</th>
+                    <th>Student Email</th>
+                    <th>Student Phone</th>
+                    <th>Student Course</th>
+                    <th>Student Address</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for s in qs%}
+                <tr>
+                    <td>{{s.student_id}}</td>
+                    <td>{{s.name}}</td>
+                    <td>{{s.age}}</td>
+                    <td>{{s.gender}}</td>
+                    <td>{{s.email}}</td>
+                    <td>{{s.phone}}</td>
+                    <td>{{s.course}}</td>
+                    <td>{{s.address}}</td>
+                    <td><a href="/editstudent/{{s.student_id}}/" class="btn btn-warning text-white"> Edit
+                            <span class="bi bi-pen"></span></a></td>
+                    <td><a href="/deletestudent/{{s.student_id}}/" class="btn btn-danger"> Delete <span
+                                class="bi bi-trash"></span></a></td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+    <div align="center">
+        <a href="/home"><button class="bi bi-arrow-90deg-lef btn btn-warning mt-3 " style="margin-left:-100px;">Back to
+                home</button></a>
+    </div>
+</body>
+
+</html>
+{%endblock%}
