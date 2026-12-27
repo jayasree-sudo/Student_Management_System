@@ -50,9 +50,11 @@
                     <option value="others">Others</option>
                 </select>
                 <label for="email" class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" required>
+                <input type="email" name="email" class="form-control" required
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
                 <label for="phone" class="form-label">Phone No:</label>
-                <input type="text" name="phone" class="form-control" pattern="[0-9]{10}" required>
+                <input type="text" name="phone" class="form-control" pattern="^[6-9][0-9]{9}$"
+                    title="Enter a valid 10-digit Indian mobile number" required>
             </div>
 
             <div class="d-flex flex-column justify-content-between">

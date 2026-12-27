@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Student
+from student_app.models import Student
 from django.shortcuts import render, redirect
 # Create your views here.
 def dashboard(request):
@@ -28,13 +28,12 @@ def searchstudent(request):
     search=request.POST.get('student_id')
     qs=Student.objects.filter(student_id=search)
     return render(request,'searchstudent.html',context={'qs':qs})
-
 def editstudent(request,student_id):
     s=Student.objects.get(student_id=student_id)
     return render(request, 'updatestudent.html',context={'s':s})
 def updatestudent(request):
     if request.method=="POST":
-        # bid=request.POST.get('bid')
+        student_id=request.POST.get('student_id')
         name=request.POST.get('name')
         age=request.POST.get('age')
         gender=request.POST.get('gender')
@@ -42,10 +41,11 @@ def updatestudent(request):
         phone=request.POST.get('phone')
         course=request.POST.get('course')
         address=request.POST.get('address')
-        Student.objects.update(
+        Student.objects.filter(student_id=student_id).update(student_id=student_id,
         name=name,age=age,gender=gender,email=email,phone=phone,course=course,address=address)
-                                        
-    return render(request,'add_student.html',context={'msg':'Student details Edited!'})
+        return render(request,'add_student.html',context={'msg':'Student details Updated!'})
+    return render(request,"add_student.html")
+
 def deletestudent(request,student_id):
     if student_id!=0:
         Student.objects.get(student_id=student_id).delete()
