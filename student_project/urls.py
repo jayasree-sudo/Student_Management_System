@@ -27,4 +27,6 @@ urlpatterns = [
     path('searchstudent/',searchstudent),
     path('updatestudent/',updatestudent),
     path('deletestudent/<int:student_id>/',deletestudent),
+    path('marks/',findmarks),
+    path('results/',results),
 ]

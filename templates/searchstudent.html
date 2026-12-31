@@ -26,21 +26,26 @@
 
 <body>
     <div class=" d-flex flex-column  p-2 mt-1 mb-3">
-        <h3 class="text-center">Student Searching</h3>
+
         <div align="center">
-            <form class="form-control w-25  mx-5 p-3 d-flex flex-row justify-content-around border border-0 rounded rounded-pill"
+            <form
+                class="form-control w-25  mx-5 p-3 d-flex flex-row justify-content-around border border-0 rounded rounded-pill"
                 action="/searchstudent/" method="post">
                 {%csrf_token%}
-                <div class=" text-white fw-bold p-3 border border-3">
-                    <label for="student_id" class="form-label">Student Id</label>
-                    <input type="number" name="student_id" class="form-control">
+                <div class="fw-bold p-3 card border border-3">
+                    <h3 class="text-center">Student Searching...</h3>
+                    <!-- <label for="student_id" class="form-label">Student Id</label> -->
+                    <input type="text" name="search" class="form-control" placeholde="Enter Student ID or Name">
                     <button type="submit" class="btn btn-primary my-3">Search</button>
+                    <br>
+                    <span class="text-danger fst-italic bg-body-secondary rounded rounded-pill">{{msg}}</span>
                 </div>
             </form>
         </div>
     </div>
     <table style="margin-left:200px;"
         class="table table-striped table-hover table-warning rounded rounded-5 w-75 text-center">
+        {%for s in qs%}
         <thead>
             <tr>
                 <th>Student ID</th>
@@ -54,7 +59,7 @@
             </tr>
         </thead>
         <tbody>
-            {%for s in qs%}
+
             <tr>
                 <td>{{s.student_id}}</td>
                 <td>{{s.name}}</td>

@@ -1,6 +1,7 @@
 from django.shortcuts import render
-from student_app.models import Student
+from student_app.models import *
 from django.shortcuts import render, redirect
+from django.db.models import Q
 # Create your views here.
 def dashboard(request):
     return render(request,'dashboard.html')
@@ -25,8 +26,17 @@ def viewstudent(request):
     qs=Student.objects.all()
     return render(request,'viewstudent.html',context={'qs':qs})
 def searchstudent(request):
-    search=request.POST.get('student_id')
-    qs=Student.objects.filter(student_id=search)
+    qs=None
+    msg=''
+    if request.method=='POST':
+        search=request.POST.get('search')
+        if search.isdigit():
+            qs=Student.objects.filter(Q(student_id=search))
+        elif search.isalpha():
+            qs=Student.objects.filter(Q(name=search))
+        if not qs.exists():
+            msg="Student with credentials not Found ! "
+            return render(request,'searchstudent.html',context={'msg':msg})
     return render(request,'searchstudent.html',context={'qs':qs})
 def editstudent(request,student_id):
     s=Student.objects.get(student_id=student_id)
@@ -51,6 +61,29 @@ def deletestudent(request,student_id):
         Student.objects.get(student_id=student_id).delete()
         return render(request,'viewstudent.html',context={'msg':'Student record Deleted!'})
     return render(request, 'viewstudent.html')
+def findmarks(request):
+    return render(request,'findmarks.html')
+def results(request):
+    if request.method=='POST':
+        search=request.POST.get('search')
+        qs=Marks.objects.filter(student_id_id=search)
+        if qs.exists():
+            response=render(request,'resultstable.html',context={'qs':qs})
+            return response
+        else:
+            msg="Invalid Student ID"
+            response=render(request,'resultstable.html',context={'msg':msg})
+            return response
+             
+
+    # if qs.exists():
+    #     return render(request,'resultstable.html',context={'qs':qs})
+    # else:
+    #     return render(request,'resultstable.html',context={'msg':msg})
+    
+        
+
+
 
 
 
